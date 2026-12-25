@@ -4,397 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEMESIS ESPORTS | Championship</title>
-
+<title>NEMESIS ESPORTS</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#08090d;color:white;
- font-family:'Rajdhani',sans-serif;
- overflow-x:hidden;
-}
-:root{
- --red:#ff302d;
- --gold:#ffbd54;
- --dark:#101116;
- --muted:#aaa;
-}
-header{
- height:76px;padding:0 6%;
- display:flex;align-items:center;
- justify-content:space-between;
- background:#101116;
- border-bottom:1px solid #343238;
- position:sticky;top:0;z-index:99;
-}
-.logo{
- font-family:Orbitron,sans-serif;
- font-size:20px;font-weight:800;
- letter-spacing:-1px;
-}
-.logo span{color:var(--red)}
-nav{display:flex;gap:25px}
-nav a{
- color:#ddd;text-decoration:none;
- font-size:15px;font-weight:700;
- transition:.3s;
-}
-nav a:hover{color:var(--red)}
-.btn{
- border:0;background:var(--red);
- color:white;padding:13px 23px;
- font-family:inherit;font-weight:800;
- font-size:16px;cursor:pointer;
- border-radius:5px;
- transition:.3s;
-}
-.btn:hover{background:#d91d1b;transform:translateY(-2px)}
-.outline{
- background:transparent;border:1px solid #aaa;
- color:white;padding:12px 22px;
- border-radius:5px;font-family:inherit;
- font-size:16px;font-weight:700;
- cursor:pointer;
-}
-.hero{
- min-height:590px;
- display:flex;align-items:center;
- padding:65px 7%;
- position:relative;overflow:hidden;
- background:
- linear-gradient(90deg,#10090d 0%,#180b11ed 42%,#180b1160 100%),
- url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1800') center/cover;
- border-bottom:2px solid #692020;
-}
-.hero:after{
- content:"";position:absolute;
- inset:0;pointer-events:none;
- background:linear-gradient(0deg,#08090d,transparent 30%);
-}
-.hero-content{position:relative;z-index:2;max-width:650px}
-.tag{
- color:#ff645e;letter-spacing:5px;
- font-size:14px;font-weight:800;
-}
-.hero h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(37px,7vw,78px);
- line-height:1.08;margin:22px 0;
- font-weight:800;
-}
-.hero h1 span{
- color:var(--red);
- text-shadow:0 0 30px #ff252555;
-}
-.hero p{
- color:#d0cbd0;font-size:19px;
- line-height:1.6;max-width:550px;
-}
-.hero-stats{
- display:flex;gap:35px;
- margin:30px 0;flex-wrap:wrap;
-}
-.hero-stats strong{
- display:block;color:var(--gold);
- font-size:27px;font-weight:800;
-}
-.hero-stats small{color:#bbb;font-size:13px}
-.buttons{display:flex;gap:14px;flex-wrap:wrap}
-.container{padding:55px 6%}
-.heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:25px;
-}
-.heading h2{
- font-family:Orbitron,sans-serif;
- font-size:23px;
-}
-.heading span{color:var(--red);font-weight:800}
-.modes{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:18px;
-}
-.mode{
- min-height:190px;position:relative;
- border:1px solid #36333b;
- border-radius:9px;overflow:hidden;
- display:flex;align-items:end;
- padding:20px;
- background-size:cover;background-position:center;
- transition:.3s;
-}
-.mode:hover{transform:translateY(-5px);border-color:var(--red)}
-.mode:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#08090df5,transparent);
-}
-.mode-content{position:relative;z-index:1}
-.mode h3{font-size:24px;font-weight:800}
-.mode p{color:#bbb;font-size:13px}
-.solo{
- background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800');
-}
-.duo{
- background-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800');
-}
-.squad{
- background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800');
-}
-.tournaments{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:18px;
-}
-.card{
- background:#15161d;border:1px solid #34343d;
- border-radius:9px;overflow:hidden;
- transition:.3s;
-}
-.card:hover{transform:translateY(-5px);border-color:#b12b2b}
-.card-img{
- height:160px;position:relative;
- background-size:cover;background-position:center;
-}
-.card-img:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#15161d,transparent 85%);
-}
-.card-body{padding:19px}
-.status{
- color:#48df9a;font-size:12px;
- font-weight:800;letter-spacing:1px;
-}
-.card h3{font-size:22px;margin:9px 0}
-.card p{color:#aaa;font-size:14px}
-.prizes{
- display:flex;justify-content:space-between;
- margin:19px 0;
-}
-.prizes small{display:block;color:#aaa;font-size:12px}
-.prizes strong{font-size:23px;color:var(--gold)}
-.card .btn{width:100%}
-.championship{
- margin:15px 6% 55px;
- padding:35px;
- border:1px solid #693127;
- border-radius:12px;
- background:
- linear-gradient(100deg,#211015ed,#281313dd),
- url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200') center/cover;
- display:flex;justify-content:space-between;
- align-items:center;gap:20px;flex-wrap:wrap;
-}
-.championship h2{
- font-family:Orbitron,sans-serif;
- font-size:28px;color:var(--gold);
-}
-.championship p{color:#ccc;margin-top:8px}
-.leaderboard{
- display:flex;flex-direction:column;gap:10px;
-}
-.player{
- background:#171820;border:1px solid #34343d;
- border-radius:7px;padding:17px;
- display:flex;align-items:center;
- justify-content:space-between;
-}
-.player b{font-size:17px}
-.player span{color:var(--gold);font-weight:800}
-footer{
- background:#101116;padding:40px 6%;
- text-align:center;border-top:1px solid #333;
-}
-footer h2{font-family:Orbitron,sans-serif}
-footer p{color:#888;margin-top:12px;font-size:13px}
-.mobile-nav{display:none}
-@media(max-width:750px){
- header{height:65px;padding:0 5%}
- nav{display:none}
- .logo{font-size:17px}
- header .btn{padding:10px 15px;font-size:14px}
- .hero{min-height:570px;padding:60px 6%;background-position:60% center}
- .hero:before{
- content:"";position:absolute;inset:0;
- background:#100a0b70;
- }
- .hero h1{font-size:42px}
- .hero p{font-size:17px}
- .hero-stats{gap:20px}
- .hero-stats strong{font-size:23px}
- .container{padding:38px 5%}
- .heading h2{font-size:18px}
- .modes{grid-template-columns:1fr}
- .mode{min-height:170px}
- .tournaments{grid-template-columns:1fr}
- .championship{margin:10px 5% 40px;padding:24px}
- .championship h2{font-size:22px}
- .mobile-nav{
- display:flex;position:fixed;bottom:0;left:0;
- width:100%;z-index:100;
- background:#15161df5;
- border-top:1px solid #45404a;
- justify-content:space-around;padding:12px 5px;
- }
- .mobile-nav a{
- color:#ddd;text-decoration:none;
- font-size:12px;text-align:center;font-weight:700;
- }
- body{padding-bottom:58px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{display:flex;align-items:center;gap:12px;padding:15px 18px;background:#111;border-bottom:1px solid #292929}
+.logo{width:55px;height:55px;object-fit:contain}
+.brand{font-weight:900;font-size:20px;letter-spacing:1px}
+.red{color:#ff4225}
+.hero{padding:45px 18px;text-align:center;background:linear-gradient(130deg,#470e05,#17100e,#090909)}
+.hero h1{font-size:34px;font-weight:900}
+.hero p{color:#ccc;margin:13px 0 22px}
+.btn{background:#f13b20;color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.section{padding:20px}
+.section h2{font-size:22px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 15px;margin-top:16px}
+.stat{background:#171717;border:1px solid #333;border-radius:9px;text-align:center;padding:14px 4px}
+.stat b{display:block;color:#ff4225;font-size:20px}
+.stat small{color:#aaa}
+.page{display:none}
+.page.active{display:block}
+.card{background:#151515;border:1px solid #333;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.card-banner{height:95px;background:linear-gradient(120deg,#571207,#181818);display:flex;align-items:center;justify-content:center;font-size:38px}
+.card-body{padding:16px}
+.card h3{margin-bottom:12px}
+.details{display:flex;justify-content:space-between;gap:8px;margin:11px 0;color:#bbb;font-size:14px}
+.price{color:#ff492e;font-weight:bold}
+.card .btn{margin-top:8px}
+.box{background:#151515;border:1px solid #333;border-radius:12px;padding:18px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#202020;color:white;border:1px solid #444;border-radius:7px}
+label{font-size:14px;color:#ccc}
+.notice{font-size:12px;color:#999;line-height:1.6;margin-top:15px}
+.item{padding:15px;background:#171717;border:1px solid #333;border-radius:9px;margin-bottom:10px}
+.back{margin-bottom:18px}
+.bottom{position:fixed;bottom:0;left:0;width:100%;height:70px;background:#111;border-top:1px solid #333;display:flex;justify-content:space-around;align-items:center;z-index:10}
+.bottom button{background:none;border:0;color:#aaa;font-size:12px;cursor:pointer}
+.bottom button.active{color:#ff492e}
+.bottom strong{display:block;font-size:21px;margin-bottom:4px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">NEMESIS <span>ESPORTS</span></div>
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#modes">GAME MODES</a>
-  <a href="#tournaments">TOURNAMENTS</a>
-  <a href="#leaderboard">LEADERBOARD</a>
- </nav>
- <button class="btn" onclick="notify('Registration coming soon!')">REGISTER</button>
+<img src="./nemesis-logo.png" class="logo" alt="NEMESIS Logo">
+<div class="brand">NEMESIS <span class="red">ESPORTS</span></div>
 </header>
 
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="tag">NEMESIS ESPORTS PRESENTS</div>
-  <h1>FREE FIRE<br><span>CHAMPIONSHIP</span></h1>
-  <p>Enter the battlefield. Build your squad. Fight for glory. Become the next champion of the arena.</p>
-  <div class="hero-stats">
-   <div><strong>₹50,000+</strong><small>PRIZE POOL*</small></div>
-   <div><strong>SOLO • DUO • SQUAD</strong><small>GAME MODES</small></div>
-   <div><strong>SEASON 01</strong><small>CHAMPIONSHIP</small></div>
-  </div>
-  <div class="buttons">
-   <button class="btn" onclick="document.getElementById('tournaments').scrollIntoView()">JOIN TOURNAMENT →</button>
-   <button class="outline" onclick="notify('Team creation coming soon!')">CREATE TEAM</button>
-  </div>
- </div>
+<div id="home" class="page active">
+<section class="hero">
+<h1>ENTER THE <span class="red">BATTLE</span></h1>
+<p>Compete. Dominate. Become a Legend.</p>
+<button class="btn" onclick="showPage('tournaments')">EXPLORE TOURNAMENTS</button>
 </section>
-
-<section class="container" id="modes">
- <div class="heading">
-  <h2>SELECT YOUR BATTLE</h2>
-  <span>GAME MODES</span>
- </div>
- <div class="modes">
-  <div class="mode solo">
-   <div class="mode-content">
-    <h3>BR SOLO</h3><p>ONE PLAYER • ONE CHAMPION</p>
-   </div>
-  </div>
-  <div class="mode duo">
-   <div class="mode-content">
-    <h3>BR DUO</h3><p>TEAM UP AND CONQUER</p>
-   </div>
-  </div>
-  <div class="mode squad">
-   <div class="mode-content">
-    <h3>BR SQUAD</h3><p>FOUR PLAYERS • ONE TEAM</p>
-   </div>
-  </div>
- </div>
+<div class="stats">
+<div class="stat"><b>24/7</b><small>Gaming</small></div>
+<div class="stat"><b>03</b><small>Game Modes</small></div>
+<div class="stat"><b>₹5000</b><small>Top Prize</small></div>
+</div>
+<section class="section">
+<h2>FEATURED <span class="red">TOURNAMENTS</span></h2>
+<div id="featured"></div>
 </section>
-
-<section class="container" id="tournaments">
- <div class="heading">
-  <h2>UPCOMING EVENTS</h2>
-  <span>SEASON 01</span>
- </div>
-
- <div class="tournaments">
-
-  <div class="card">
-   <div class="card-img solo"></div>
-   <div class="card-body">
-    <div class="status">● REGISTRATION OPEN</div>
-    <h3>BERMUDA CLASH</h3>
-    <p>BR SOLO • 48 PLAYERS</p>
-    <div class="prizes">
-     <div><small>ENTRY FEE</small><strong>₹29</strong></div>
-     <div><small>PRIZE POOL</small><strong>₹2,000</strong></div>
-    </div>
-    <button class="btn" onclick="notify('Bermuda Clash registration is in demo mode.')">REGISTER NOW</button>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="card-img duo"></div>
-   <div class="card-body">
-    <div class="status">● REGISTRATION OPEN</div>
-    <h3>ELITE SQUAD WAR</h3>
-    <p>BR SQUAD • 12 TEAMS</p>
-    <div class="prizes">
-     <div><small>ENTRY FEE</small><strong>₹49</strong></div>
-     <div><small>PRIZE POOL</small><strong>₹5,000</strong></div>
-    </div>
-    <button class="btn" onclick="notify('Elite Squad registration is in demo mode.')">REGISTER NOW</button>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="card-img squad"></div>
-   <div class="card-body">
-    <div class="status">● REGISTRATION OPEN</div>
-    <h3>CLASH SQUAD CUP</h3>
-    <p>CLASH SQUAD • 16 TEAMS</p>
-    <div class="prizes">
-     <div><small>ENTRY FEE</small><strong>₹29</strong></div>
-     <div><small>PRIZE POOL</small><strong>₹3,000</strong></div>
-    </div>
-    <button class="btn" onclick="notify('Clash Squad registration is in demo mode.')">REGISTER NOW</button>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<div class="championship">
- <div>
-  <div class="tag">THE ROAD TO GLORY</div>
-  <h2>CHAMPIONSHIP SEASON 01</h2>
-  <p>Compete with the best. Make your name legendary.</p>
- </div>
- <button class="btn" onclick="notify('Championship details coming soon!')">EXPLORE SEASON →</button>
 </div>
 
-<section class="container" id="leaderboard">
- <div class="heading">
-  <h2>TOP PLAYERS</h2>
-  <span>LEADERBOARD</span>
- </div>
- <div class="leaderboard">
-  <div class="player"><b>🥇 01 &nbsp; AE-BLAZE</b><span>12,540 PTS</span></div>
-  <div class="player"><b>🥈 02 &nbsp; NEM-SHADOW</b><span>11,870 PTS</span></div>
-  <div class="player"><b>🥉 03 &nbsp; ASTRA-NOX</b><span>10,920 PTS</span></div>
-  <div class="player"><b>04 &nbsp; RIFLEX ARISE</b><span>9,860 PTS</span></div>
- </div>
+<div id="tournaments" class="page">
+<section class="section">
+<h2>ALL <span class="red">TOURNAMENTS</span></h2>
+<div id="allTournaments"></div>
 </section>
-
-<footer>
- <h2>NEMESIS ESPORTS</h2>
- <p>COMPETE WITH HONOUR • WIN WITH GLORY</p>
- <p>Independent community tournament platform. Not affiliated with Garena.</p>
- <p>© 2026 NEMESIS ESPORTS</p>
-</footer>
-
-<div class="mobile-nav">
- <a href="#home">⌂<br>HOME</a>
- <a href="#modes">⚔<br>MODES</a>
- <a href="#tournaments">🏆<br>EVENTS</a>
- <a href="#leaderboard">★<br>RANK</a>
 </div>
+
+<div id="details" class="page">
+<section class="section">
+<button class="btn back" onclick="showPage('tournaments')">← BACK</button>
+<div id="detailContent"></div>
+</section>
+</div>
+
+<div id="register" class="page">
+<section class="section">
+<h2>PLAYER <span class="red">REGISTRATION</span></h2>
+<div class="box">
+<form id="regForm">
+<label>Player Name</label>
+<input id="playerName" required placeholder="Enter player name">
+<label>Free Fire UID</label>
+<input id="uid" required placeholder="Enter your UID">
+<label>WhatsApp Number</label>
+<input id="phone" type="tel" pattern="[0-9]{10}" required placeholder="10 digit mobile number">
+<label>Team Name</label>
+<input id="team" placeholder="Enter team name (optional)">
+<label>Tournament</label>
+<select id="regTournament"></select>
+<button class="btn" type="submit" style="width:100%">SUBMIT REGISTRATION</button>
+</form>
+<p class="notice">Demo version: registrations are saved only in this browser. Online admin access and payment collection are not connected.</p>
+</div>
+</section>
+</div>
+
+<div id="leaderboard" class="page">
+<section class="section">
+<h2>TOP <span class="red">PLAYERS</span></h2>
+<div class="item">🥇 Leaderboard coming soon</div>
+<p class="notice">Tournament results will appear here.</p>
+</section>
+</div>
+
+<div id="profile" class="page">
+<section class="section">
+<h2>PLAYER <span class="red">PROFILE</span></h2>
+<div class="item">Welcome to NEMESIS ESPORTS!</div>
+<div class="item">Your registrations: <b id="regCount">0</b></div>
+</section>
+</div>
+
+<nav class="bottom">
+<button class="active" onclick="showPage('home',this)"><strong>⌂</strong>Home</button>
+<button onclick="showPage('tournaments',this)"><strong>🏆</strong>Tournaments</button>
+<button onclick="showPage('leaderboard',this)"><strong>🥇</strong>Ranks</button>
+<button onclick="showPage('profile',this)"><strong>👤</strong>Profile</button>
+</nav>
 
 <script>
-function notify(message){
- alert(message);
-}
-</script>
+const tournaments=[
+{id:1,name:"SOLO BATTLE",mode:"Solo",entry:49,prize:1500,slots:48},
+{id:2,name:"DUO SHOWDOWN",mode:"Duo",entry:99,prize:3000,slots:24},
+{id:3,name:"SQUAD CHAMPIONSHIP",mode:"Squad",entry:199,prize:5000,slots:12}
+];
 
+let selected=null;
+
+function card(t){
+return `<div class="card">
+<div class="card-banner">⚔️</div>
+<div class="card-body">
+<h3>${t.name}</h3>
+<div class="details"><span>Mode: ${t.mode}</span><span>${t.slots} Slots</span></div>
+<div class="details"><span>Entry Fee</span><span class="price">₹${t.entry}</span></div>
+<div class="details"><span>Prize Pool</span><span class="price">₹${t.prize}</span></div>
+<button class="btn" onclick="openDetails(${t.id})">VIEW DETAILS</button>
+</div></div>`;
+}
+
+function render(){
+document.getElementById("featured").innerHTML=tournaments.slice(0,2).map(card).join("");
+document.getElementById("allTournaments").innerHTML=tournaments.map(card).join("");
+document.getElementById("regTournament").innerHTML=tournaments.map(t=>`<option value="${t.id}">${t.name} - ₹${t.entry}</option>`).join("");
+updateCount();
+}
+
+function showPage(id,button){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+window.scrollTo(0,0);
+updateCount();
+}
+
+function openDetails(id){
+selected=tournaments.find(t=>t.id===id);
+document.getElementById("detailContent").innerHTML=`
+<div class="card">
+<div class="card-banner">⚔️</div>
+<div class="card-body">
+<h2>${selected.name}</h2>
+<div class="details"><span>Game Mode</span><b>${selected.mode}</b></div>
+<div class="details"><span>Entry Fee</span><b class="price">₹${selected.entry}</b></div>
+<div class="details"><span>Prize Pool</span><b class="price">₹${selected.prize}</b></div>
+<div class="details"><span>Total Slots</span><b>${selected.slots}</b></div>
+<p class="notice">Follow tournament rules. No hacks or cheats allowed. Room details will be shared by the tournament organizer.</p>
+<button class="btn" style="width:100%;margin-top:18px" onclick="goRegister()">REGISTER NOW</button>
+</div></div>`;
+showPage("details");
+}
+
+function goRegister(){
+if(selected)document.getElementById("regTournament").value=selected.id;
+showPage("register");
+}
+
+function getRegs(){
+try{return JSON.parse(localStorage.getItem("nemesisRegs")||"[]")}catch(e){return []}
+}
+
+document.getElementById("regForm").addEventListener("submit",function(e){
+e.preventDefault();
+const t=tournaments.find(x=>x.id===Number(document.getElementById("regTournament").value));
+const registration={
+name:document.getElementById("playerName").value.trim(),
+uid:document.getElementById("uid").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+team:document.getElementById("team").value.trim(),
+tournament:t.name,
+date:new Date().toISOString()
+};
+const regs=getRegs();
+regs.push(registration);
+try{
+localStorage.setItem("nemesisRegs",JSON.stringify(regs));
+alert("Registration saved successfully! Tournament: "+t.name);
+this.reset();
+showPage("profile");
+}catch(err){
+alert("Could not save registration. Please check browser storage.");
+}
+});
+
+function updateCount(){
+document.getElementById("regCount").textContent=getRegs().length;
+}
+
+render();
+</script>
 </body>
 </html>
-
