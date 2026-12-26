@@ -714,6 +714,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar">
@@ -1058,4 +1059,710 @@ footer {
       </div>
 
       <div class="feature-card">
-   
+        <div class="feature-icon">👤</div>
+        <h3>PLAYER PROFILE</h3>
+        <p>
+          Create your account and keep your player
+          information in one place.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="cta">
+      <div>
+        <div class="section-tag">YOUR NEXT VICTORY STARTS HERE</div>
+        <h2>READY TO ENTER THE ARENA?</h2>
+        <p>
+          Create your player account and get ready for battle.
+        </p>
+      </div>
+
+      <button class="btn btn-red" id="ctaRegister">
+        JOIN NEMESIS →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <div>
+      <a href="#" class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          NEMESIS
+          <small>ARENA</small>
+        </div>
+      </a>
+
+      <p style="margin-top:15px;">
+        © 2026 NEMESIS ARENA. All rights reserved.<br>
+        Independent community tournament platform.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#tournaments">Tournaments</a>
+      <a href="#about">About</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+
+    <button class="modal-close" id="closeModal">×</button>
+
+    <div class="eyebrow">NEMESIS ARENA ACCOUNT</div>
+
+    <h2 id="modalTitle">PLAYER LOGIN</h2>
+
+    <p class="modal-desc" id="modalDescription">
+      Login to access your player account.
+    </p>
+
+    <!-- LOGIN FORM -->
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button class="btn btn-red full-btn" type="submit">
+        LOGIN TO ACCOUNT
+      </button>
+
+      <div class="form-switch">
+        New player?
+        <button type="button" id="showRegister">
+          Create Account
+        </button>
+      </div>
+
+    </form>
+
+    <!-- REGISTER FORM -->
+
+    <form id="registerForm" class="hidden">
+
+      <div class="form-group">
+        <label>PLAYER NAME</label>
+        <input
+          type="text"
+          id="registerName"
+          placeholder="Your player name"
+          maxlength="30"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>FREE FIRE UID</label>
+        <input
+          type="text"
+          id="registerUID"
+          placeholder="Enter your Free Fire UID"
+          inputmode="numeric"
+          maxlength="20"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="Minimum 6 characters"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <button class="btn btn-red full-btn" type="submit">
+        CREATE PLAYER ACCOUNT
+      </button>
+
+      <div class="form-switch">
+        Already registered?
+        <button type="button" id="showLogin">
+          Login
+        </button>
+      </div>
+
+    </form>
+
+    <!-- PROFILE -->
+
+    <div id="profileSection" class="hidden">
+
+      <div class="profile-box">
+        <p>PLAYER NAME</p>
+        <strong id="profileName">-</strong>
+
+        <p>FREE FIRE UID</p>
+        <strong id="profileUID">-</strong>
+
+        <p>EMAIL</p>
+        <strong id="profileEmail">-</strong>
+
+        <p>ACCOUNT STATUS</p>
+        <strong class="status">ACTIVE</strong>
+      </div>
+
+      <button class="btn btn-dark full-btn" id="profileLogout">
+        LOGOUT
+      </button>
+
+    </div>
+
+    <div class="form-message" id="formMessage"
+      role="status" aria-live="polite"></div>
+
+  </div>
+</div>
+<!-- FIREBASE + WEBSITE JAVASCRIPT -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA0VtCXJGIi8NjHr_RF3GUtz8dDzWkjcPc",
+  authDomain: "nemesis-esports-2026.firebaseapp.com",
+  projectId: "nemesis-esports-2026",
+  storageBucket: "nemesis-esports-2026.firebasestorage.app",
+  messagingSenderId: "356146827052",
+  appId: "1:356146827052:web:9d96e3c4b5fb802a3c6689",
+  measurementId: "G-3HG3JJXNGW"
+};
+
+
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* HTML ELEMENTS */
+
+const authModal = document.getElementById("authModal");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const profileSection = document.getElementById("profileSection");
+const formMessage = document.getElementById("formMessage");
+
+const navLogin = document.getElementById("navLogin");
+const navLogout = document.getElementById("navLogout");
+
+
+/* MODAL FUNCTIONS */
+
+function openModal() {
+  authModal.classList.add("show");
+  formMessage.textContent = "";
+}
+
+function closeModal() {
+  authModal.classList.remove("show");
+}
+
+function showMessage(message, success = false) {
+  formMessage.style.color = success ? "#21d483" : "#ff5267";
+  formMessage.textContent = message;
+}
+
+function showLoginForm() {
+  loginForm.classList.remove("hidden");
+  registerForm.classList.add("hidden");
+  profileSection.classList.add("hidden");
+
+  document.getElementById("modalTitle").textContent = "PLAYER LOGIN";
+
+  document.getElementById("modalDescription").textContent =
+    "Login to access your player account.";
+
+  formMessage.textContent = "";
+}
+
+function showRegisterForm() {
+  loginForm.classList.add("hidden");
+  registerForm.classList.remove("hidden");
+  profileSection.classList.add("hidden");
+
+  document.getElementById("modalTitle").textContent = "CREATE ACCOUNT";
+
+  document.getElementById("modalDescription").textContent =
+    "Register your player account to enter the arena.";
+
+  formMessage.textContent = "";
+}
+
+
+/* OPEN AND CLOSE EVENTS */
+
+navLogin.addEventListener("click", () => {
+  showLoginForm();
+  openModal();
+});
+
+document.getElementById("heroRegister").addEventListener("click", () => {
+  showRegisterForm();
+  openModal();
+});
+
+document.getElementById("ctaRegister").addEventListener("click", () => {
+  showRegisterForm();
+  openModal();
+});
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+authModal.addEventListener("click", (event) => {
+  if (event.target === authModal) {
+    closeModal();
+  }
+});
+
+
+/* SWITCH LOGIN AND REGISTER */
+
+document.getElementById("showRegister").addEventListener("click", () => {
+  showRegisterForm();
+});
+
+document.getElementById("showLogin").addEventListener("click", () => {
+  showLoginForm();
+});
+
+
+/* NAVIGATION */
+
+document.getElementById("heroJoin").addEventListener("click", () => {
+  document.getElementById("tournaments").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+
+/* TOURNAMENT FILTER */
+
+document.querySelectorAll(".mode-tab").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".mode-tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const mode = button.dataset.mode;
+
+    document.querySelectorAll(".tournament-card").forEach(card => {
+
+      if (mode === "all" || card.dataset.category === mode) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+
+    });
+
+  });
+
+});
+
+
+/* PLAYER PROFILE DISPLAY */
+
+function showProfile(user, profile = {}) {
+
+  loginForm.classList.add("hidden");
+  registerForm.classList.add("hidden");
+  profileSection.classList.remove("hidden");
+
+  document.getElementById("modalTitle").textContent = "PLAYER PROFILE";
+
+  document.getElementById("modalDescription").textContent =
+    "Your NEMESIS ARENA account details.";
+
+  document.getElementById("profileName").textContent =
+    profile.playerName || "Player";
+
+  document.getElementById("profileUID").textContent =
+    profile.freeFireUID || "Not added";
+
+  document.getElementById("profileEmail").textContent =
+    user.email || "Not available";
+
+  formMessage.textContent = "";
+}
+
+
+/* LOAD PROFILE FROM FIRESTORE */
+
+async function loadProfile(user) {
+
+  try {
+
+    const profileRef = doc(db, "users", user.uid);
+    const profileSnap = await getDoc(profileRef);
+
+    if (profileSnap.exists()) {
+      showProfile(user, profileSnap.data());
+    } else {
+      showProfile(user, {});
+    }
+
+  } catch (error) {
+
+    console.error("Profile error:", error);
+
+    showProfile(user, {});
+
+    showMessage(
+      "Login successful. Profile could not be loaded. Check Firestore Rules."
+    );
+
+  }
+
+}
+
+
+/* REGISTER */
+
+registerForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const name = document.getElementById("registerName").value.trim();
+  const uid = document.getElementById("registerUID").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  if (!name || !uid || !email || !password) {
+    showMessage("Please fill all fields.");
+    return;
+  }
+
+  if (!/^[0-9]+$/.test(uid)) {
+    showMessage("Please enter a valid numeric Free Fire UID.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.");
+    return;
+  }
+
+  const submitButton = registerForm.querySelector('button[type="submit"]');
+
+  submitButton.disabled = true;
+  submitButton.textContent = "CREATING ACCOUNT...";
+
+  try {
+
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await setDoc(doc(db, "users", result.user.uid), {
+
+      playerName: name,
+      freeFireUID: uid,
+      email: email,
+      createdAt: serverTimestamp()
+
+    });
+
+    showProfile(result.user, {
+      playerName: name,
+      freeFireUID: uid,
+      email: email
+    });
+
+    showMessage("Account created successfully!", true);
+
+    registerForm.reset();
+
+  } catch (error) {
+
+    console.error("Registration error:", error);
+
+    if (error.code === "auth/email-already-in-use") {
+      showMessage("This email is already registered. Please login.");
+    }
+    else if (error.code === "auth/weak-password") {
+      showMessage("Please choose a stronger password.");
+    }
+    else if (error.code === "auth/invalid-email") {
+      showMessage("Please enter a valid email address.");
+    }
+    else if (error.code === "auth/network-request-failed") {
+      showMessage("Network error. Check your internet connection.");
+    }
+    else if (error.code === "permission-denied") {
+      showMessage("Firestore permission denied. Check Firestore Rules.");
+    }
+    else {
+      showMessage(error.message);
+    }
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "CREATE PLAYER ACCOUNT";
+
+  }
+
+});
+
+
+/* LOGIN */
+
+loginForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const submitButton = loginForm.querySelector('button[type="submit"]');
+
+  submitButton.disabled = true;
+  submitButton.textContent = "LOGGING IN...";
+
+  try {
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await loadProfile(result.user);
+
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+
+  } catch (error) {
+
+    console.error("Login error:", error);
+
+    if (
+      error.code === "auth/invalid-credential" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/user-not-found"
+    ) {
+      showMessage("Incorrect email or password.");
+    }
+    else if (error.code === "auth/invalid-email") {
+      showMessage("Please enter a valid email address.");
+    }
+    else if (error.code === "auth/network-request-failed") {
+      showMessage("Network error. Check your internet connection.");
+    }
+    else {
+      showMessage(error.message);
+    }
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "LOGIN TO ACCOUNT";
+
+  }
+
+});
+
+
+/* LOGOUT */
+
+async function logoutPlayer() {
+
+  try {
+
+    await signOut(auth);
+
+    showLoginForm();
+    closeModal();
+
+  } catch (error) {
+
+    console.error("Logout error:", error);
+    showMessage(error.message);
+
+  }
+
+}
+
+document.getElementById("profileLogout").addEventListener(
+  "click",
+  logoutPlayer
+);
+
+navLogout.addEventListener("click", logoutPlayer);
+
+
+/* AUTHENTICATION STATE */
+
+onAuthStateChanged(auth, async (user) => {
+
+  if (user) {
+
+    navLogin.classList.add("hidden");
+    navLogout.classList.remove("hidden");
+
+  } else {
+
+    navLogin.classList.remove("hidden");
+    navLogout.classList.add("hidden");
+
+    showLoginForm();
+
+  }
+
+});
+
+
+/* MY PROFILE BUTTON */
+
+document.getElementById("navDashboard").addEventListener("click", async () => {
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    showLoginForm();
+    openModal();
+    showMessage("Please login to view your profile.");
+    return;
+  }
+
+  openModal();
+  await loadProfile(user);
+
+});
+
+
+/* JOIN TOURNAMENT */
+
+document.querySelectorAll(".join-btn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const user = auth.currentUser;
+    const tournament = button.dataset.tournament;
+
+    if (!user) {
+
+      showLoginForm();
+      openModal();
+
+      showMessage("Please login before joining a tournament.");
+
+      return;
+
+    }
+
+    showMessage(
+      "You are logged in. Tournament registration for " +
+      tournament +
+      " will be available when the organizer opens it."
+    );
+
+    openModal();
+
+  });
+
+});
+
+
+console.log("NEMESIS ARENA initialized successfully.");
+
+</script>
+
+</body>
+</html>
