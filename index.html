@@ -1,556 +1,1061 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEMESIS ARENA | Esports</title>
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#090909">
+<title>NEMESIS ARENA | Esports Tournament</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root{
-  --red:#ed1738;
-  --bg:#08090c;
-  --panel:#14161d;
-  --muted:#9295a1;
-  --white:#f5f5f7;
-  --border:rgba(255,255,255,.1);
+:root {
+  --bg:#080808;
+  --panel:#111111;
+  --panel2:#171717;
+  --red:#e50922;
+  --red2:#ff263f;
+  --white:#ffffff;
+  --muted:#999999;
+  --border:#292929;
+  --green:#21d483;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.nav{
-  min-height:72px;padding:0 6%;display:flex;align-items:center;
-  justify-content:space-between;background:#090a0ef5;
-  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
-.logo{font-family:Orbitron;font-weight:900;font-size:19px}
-.logo span,.hero h1 span{color:var(--red)}
-.navlinks{display:flex;gap:22px}
-.navlinks a{color:#ccc;text-decoration:none;font-size:11px;font-weight:800}
-.navlinks a:hover{color:var(--red)}
-.btn{
-  border:0;background:var(--red);color:white;padding:13px 18px;
-  font-size:11px;font-weight:900;border-radius:5px
+
+html {
+  scroll-behavior:smooth;
 }
-.btn:hover{background:#ff3655}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.outline{background:transparent;border:1px solid #555;color:white}
-.menu{display:none;background:none;color:white;border:0;font-size:25px}
-.hero{
-  min-height:540px;padding:85px 8%;display:flex;align-items:center;
-  background:linear-gradient(90deg,#08090c 5%,#08090ce8 45%,#250b15aa),
-  radial-gradient(ellipse at 80% 40%,#711329,#08090c 70%);
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
 }
-.hero-content{max-width:650px}
-.tag,.eyebrow{color:#ff3655;font-size:11px;font-weight:900;letter-spacing:3px}
-.hero h1{font-family:Orbitron;font-size:clamp(42px,7vw,78px);line-height:1.08;margin-top:20px}
-.hero p{color:#aaa;line-height:1.8;font-size:14px;margin:22px 0}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.stats{display:flex;gap:35px;margin-top:45px;flex-wrap:wrap}
-.stats strong{font-family:Orbitron;font-size:21px;display:block}
-.stats small{color:var(--muted);font-size:10px}
-.section{padding:65px 7%}
-.section h2{font-family:Orbitron;font-size:clamp(24px,4vw,34px);margin:10px 0}
-.desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:9px;overflow:hidden}
-.card-top{height:210px;padding:18px;display:flex;align-items:end;background-position:center;background-size:cover;position:relative}
-.card-top:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090cf0,transparent 75%)}
-.card-top h3{font-family:Orbitron;position:relative;z-index:1;font-size:17px}
-.solo{background-image:url("solo-banner.png")}
-.squad{background-image:url("squad-banner.png")}
-.championship{background-image:url("championship-banner.png")}
-.guildwar{background-image:url("guildwar-banner.png")}
-.card-body{padding:18px}
-.pill{font-size:9px;color:#ff8295;background:#40111d;padding:6px 9px;border-radius:3px;font-weight:900}
-.card-body p{font-size:12px;color:var(--muted);line-height:1.7;margin:15px 0;min-height:58px}
-.info{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:11px;margin-top:11px;font-size:11px;gap:8px}
-.info span{color:var(--muted)}
-.card-body .btn{width:100%;margin-top:18px}
-.banner{margin:5px 7% 50px;padding:35px;background:linear-gradient(110deg,#43101d,#151016);border:1px solid #652033;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.banner h2{font-family:Orbitron;margin:10px 0}
-.banner p{font-size:12px;color:#c0aeb3}
-.guild-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.guild-feature{background:var(--panel);padding:22px;border:1px solid var(--border);border-radius:8px}
-.guild-feature h3{font-family:Orbitron;font-size:14px;margin:12px 0}
-.guild-feature p{font-size:12px;color:var(--muted);line-height:1.7}
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.rule{padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:6px;font-size:12px;color:#ccc;line-height:1.6}
-.rule b{color:#ff3655;margin-right:8px}
-.footer{padding:35px 7%;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
-.footer a{color:#bbb;text-decoration:none;margin-right:13px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px;overflow:auto}
-.modal-box{width:100%;max-width:420px;background:#15171e;border:1px solid #444;padding:25px;border-radius:10px;position:relative;margin:auto}
-.modal-box h2{font-family:Orbitron;font-size:19px;margin-bottom:8px}
-.modal-box p{font-size:12px;color:var(--muted);margin-bottom:16px}
-.modal-box input{width:100%;padding:13px;margin:6px 0;background:#090a0e;border:1px solid #383a44;border-radius:5px;color:white;outline:none}
-.modal-box .btn{width:100%;margin-top:12px}
-.close{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:25px}
-.notice{font-size:12px;line-height:1.6;margin-top:12px;color:#ff8295;overflow-wrap:anywhere}
-.switch{font-size:12px;color:#ccc;text-align:center;margin-top:17px}
-.switch button{background:none;border:0;color:#ff526d;font-weight:800}
-#dashboard{display:none}
-.profile{background:var(--panel);border:1px solid #44202a;border-radius:10px;padding:24px;max-width:650px}
-.profile h3{font-family:Orbitron;margin-bottom:15px}
-.profile p{font-size:13px;color:#ccc;margin:10px 0;overflow-wrap:anywhere}
-.profile strong{color:#ff7188}
-.badge{display:inline-block;background:#451321;color:#ff879a;padding:6px 10px;border-radius:4px;font-size:10px;font-weight:900;margin-bottom:12px}
-.hidden{display:none!important}
 
-@media(max-width:950px){
-  .cards{grid-template-columns:repeat(2,1fr)}
+button,input {
+  font:inherit;
 }
-@media(max-width:700px){
-  .nav{padding:0 5%}
-  .navlinks{display:none;position:absolute;top:72px;left:0;width:100%;background:#111319;padding:22px;flex-direction:column}
-  .navlinks.open{display:flex}
-  .menu{display:block}
-  .nav > div .btn{display:inline-block;padding:10px 12px;font-size:10px}
-  .hero{padding:65px 6%;min-height:500px}
-  .section{padding:55px 6%}
-  .banner{margin:5px 6% 40px;flex-direction:column;align-items:flex-start;padding:25px}
-  .guild-grid{grid-template-columns:1fr}
+
+button {
+  cursor:pointer;
 }
-@media(max-width:520px){
-  .cards{grid-template-columns:1fr}
-  .rules{grid-template-columns:1fr}
-  .stats{gap:22px}
+
+a {
+  color:inherit;
+  text-decoration:none;
 }
-</style>
-</head>
 
-<body>
+.container {
+  width:min(1180px,92%);
+  margin:auto;
+}
 
-<header class="nav">
-  <div class="logo">NEMESIS <span>ARENA</span></div>
+.topbar {
+  background:#101010;
+  border-bottom:1px solid var(--border);
+  padding:9px 0;
+  text-align:center;
+  color:#ddd;
+  font-size:11px;
+  letter-spacing:2px;
+}
 
-  <nav class="navlinks" id="navlinks">
-    <a href="#home">HOME</a>
-    <a href="#tournaments">TOURNAMENTS</a>
-    <a href="#guildwar">GUILD WAR</a>
-    <a href="#rules">RULES</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
+.topbar span {
+  color:var(--red2);
+  font-weight:800;
+}
 
-  <div style="display:flex;gap:10px;align-items:center">
-    <button class="btn" id="navLogin" onclick="openAuth()">PLAYER LOGIN</button>
-    <button class="btn hidden" id="navDashboard" onclick="goTo('dashboard')">MY ACCOUNT</button>
-    <button class="menu" onclick="toggleMenu()">☰</button>
-  </div>
-</header>
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(15px);
+}
 
-<main>
+.nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">THE NEXT LEVEL OF COMPETITIVE GAMING</div>
-    <h1>ENTER THE<br><span>BATTLE.</span><br>CLAIM GLORY.</h1>
-    <p>Welcome to NEMESIS ARENA. Compete in intense Free Fire tournaments, prove your skills and make your name legendary.</p>
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Orbitron',sans-serif;
+  font-weight:900;
+  letter-spacing:1px;
+  font-size:19px;
+}
 
-    <div class="actions">
-      <button class="btn" onclick="goTo('tournaments')">EXPLORE TOURNAMENTS ↗</button>
-      <button class="btn outline" onclick="openAuth()">JOIN THE ARENA</button>
-    </div>
+.brand-mark {
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  background:var(--red);
+  color:white;
+  font-size:22px;
+  font-weight:900;
+  transform:skew(-8deg);
+}
 
-    <div class="stats">
-      <div><strong>SOLO</strong><small>INDIVIDUAL MODE</small></div>
-      <div><strong>SQUAD</strong><small>TEAM MODE</small></div>
-      <div><strong>GUILD</strong><small>GUILD BATTLES</small></div>
-    </div>
-  </div>
-</section>
+.brand small {
+  display:block;
+  font-size:9px;
+  color:var(--red2);
+  letter-spacing:4px;
+  margin-top:3px;
+}
 
-<section class="section" id="tournaments">
-  <div class="eyebrow">CHOOSE YOUR BATTLE</div>
-  <h2>TOURNAMENTS</h2>
-  <p class="desc">Select your game mode and prepare for competition.</p>
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
 
-  <div class="cards">
+.nav-links a {
+  color:#bbb;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
 
-    <article class="card">
-      <div class="card-top solo"><h3>SOLO ARENA</h3></div>
-      <div class="card-body">
-        <span class="pill">SOLO MODE</span>
-        <p>Fight alone. Trust your skills. Become the last player standing.</p>
-        <div class="info"><span>Players</span><b>1 Player</b></div>
-        <div class="info"><span>Mode</span><b>Battle Royale</b></div>
-        <button class="btn" onclick="joinMode('Solo')">JOIN SOLO</button>
-      </div>
-    </article>
+.nav-links a:hover {
+  color:white;
+}
 
-    <article class="card">
-      <div class="card-top squad"><h3>SQUAD ARENA</h3></div>
-      <div class="card-body">
-        <span class="pill">SQUAD MODE</span>
-        <p>Build your squad. Coordinate your strategy. Dominate the battlefield.</p>
-        <div class="info"><span>Players</span><b>4 Players</b></div>
-        <div class="info"><span>Mode</span><b>Battle Royale</b></div>
-        <button class="btn" onclick="joinMode('Squad')">JOIN SQUAD</button>
-      </div>
-    </article>
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
 
-    <article class="card">
-      <div class="card-top championship"><h3>CHAMPIONSHIP</h3></div>
-      <div class="card-body">
-        <span class="pill">SPECIAL EVENTS</span>
-        <p>Compete in special events and fight your way to the championship.</p>
-        <div class="info"><span>Format</span><b>Solo / Squad</b></div>
-        <div class="info"><span>Schedule</span><b>Coming Soon</b></div>
-        <button class="btn" onclick="joinMode('Championship')">GET STARTED</button>
-      </div>
-    </article>
+.btn {
+  border:0;
+  border-radius:5px;
+  padding:12px 18px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  transition:.2s;
+}
 
-    <article class="card">
-      <div class="card-top guildwar"><h3>GUILD WAR</h3></div>
-      <div class="card-body">
-        <span class="pill">GUILD BATTLE</span>
-        <p>Build your guild, challenge rivals and fight for the top position.</p>
-        <div class="info"><span>Teams</span><b>Two Guilds</b></div>
-        <div class="info"><span>Members</span><b>4 per Guild</b></div>
-        <button class="btn" onclick="goTo('guildwar')">ENTER GUILD WAR</button>
-      </div>
-    </article>
+.btn-red {
+  background:var(--red);
+  color:white;
+}
 
-  </div>
-</section>
+.btn-red:hover {
+  background:var(--red2);
+  transform:translateY(-2px);
+}
 
-<div class="banner">
-  <div>
-    <div class="eyebrow">YOUR LEGACY STARTS HERE</div>
-    <h2>READY TO DOMINATE?</h2>
-    <p>Enter the arena. Challenge the best. Become a legend.</p>
-  </div>
-  <button class="btn" onclick="openAuth()">JOIN THE ARENA ↗</button>
-</div>
+.btn-dark {
+  background:#202020;
+  border:1px solid #383838;
+  color:white;
+}
 
-<section class="section" id="guildwar">
-  <div class="eyebrow">GUILD VS GUILD</div>
-  <h2>GUILD WAR</h2>
-  <p class="desc">Create your guild, build your team and challenge rival guilds.</p>
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--red);
+  color:white;
+}
 
-  <div class="guild-grid">
-    <div class="guild-feature">
-      <h3>♛ CREATE GUILD</h3>
-      <p>Create your own guild and lead your members.</p>
-      <button class="btn" style="margin-top:16px" onclick="requireLogin()">CREATE GUILD</button>
-    </div>
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
 
-    <div class="guild-feature">
-      <h3>⚔ JOIN GUILD</h3>
-      <p>Find a guild and request to become a member.</p>
-      <button class="btn" style="margin-top:16px" onclick="requireLogin()">JOIN GUILD</button>
-    </div>
+.hero {
+  min-height:510px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,#080808 0%,rgba(8,8,8,.96) 40%,rgba(8,8,8,.35) 100%),
+    radial-gradient(circle at 80% 40%,#54101b 0%,#17090d 35%,#080808 70%);
+  border-bottom:1px solid #2b171b;
+}
 
-    <div class="guild-feature">
-      <h3>🏆 GUILD CHALLENGE</h3>
-      <p>Challenge another guild and compete for victory.</p>
-      <button class="btn" style="margin-top:16px" onclick="requireLogin()">CHALLENGE GUILD</button>
-    </div>
-  </div>
-</section>
+.hero::after {
+  content:"";
+  position:absolute;
+  right:-100px;
+  top:-120px;
+  width:500px;
+  height:500px;
+  border:1px solid rgba(229,9,34,.22);
+  transform:rotate(35deg);
+  box-shadow:0 0 100px rgba(229,9,34,.12);
+}
 
-<section class="section" id="rules">
-  <div class="eyebrow">FAIR PLAY. REAL SKILL.</div>
-  <h2>ARENA RULES</h2>
-  <p class="desc">Every player must follow the competition rules.</p>
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:650px;
+  padding:70px 0;
+}
 
-  <div class="rules">
-    <div class="rule"><b>01</b> Hacks, cheats and unfair modifications are prohibited.</div>
-    <div class="rule"><b>02</b> Mod APKs and unauthorised tools are not allowed.</div>
-    <div class="rule"><b>03</b> Emulator gameplay is not allowed.</div>
-    <div class="rule"><b>04</b> Teaming or unfair collaboration is prohibited.</div>
-    <div class="rule"><b>05</b> Exploiting bugs or glitches is prohibited.</div>
-    <div class="rule"><b>06</b> Fake results can result in disqualification.</div>
-    <div class="rule"><b>07</b> Incorrect UID or impersonation may cancel registration.</div>
-    <div class="rule"><b>08</b> Players must respect admins and tournament staff.</div>
-  </div>
-</section>
+.eyebrow {
+  color:var(--red2);
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:800;
+  margin-bottom:20px;
+}
 
-<section class="section" id="dashboard">
-  <div class="eyebrow">PLAYER CONTROL CENTER</div>
-  <h2>MY DASHBOARD</h2>
+.hero h1 {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(38px,7vw,76px);
+  line-height:1.08;
+  font-weight:900;
+  letter-spacing:-2px;
+}
 
-  <div class="profile">
-    <div id="adminBadge" class="badge hidden">NEMESIS ADMIN</div>
-    <h3 id="welcomeName">PLAYER PROFILE</h3>
-    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
-    <p><strong>Player Name:</strong> <span id="profileName"></span></p>
-    <p><strong>Free Fire UID:</strong> <span id="profileUID"></span></p>
-    <p><strong>Account:</strong> <span id="profileStatus">Logged in</span></p>
-    <button class="btn" onclick="logout()" style="margin-top:18px">LOGOUT</button>
-    <div class="notice" id="dashboardNotice"></div>
-  </div>
-</section>
+.hero h1 span {
+  color:var(--red);
+}
 
-</main>
+.hero p {
+  color:#aaa;
+  line-height:1.8;
+  font-size:14px;
+  max-width:480px;
+  margin:20px 0 27px;
+}
 
-<footer class="footer" id="contact">
-  <div class="logo">NEMESIS <span>ARENA</span></div>
-  <p style="margin:12px 0">Built for competitors. Powered by passion.</p>
-  <a href="#home">Home</a>
-  <a href="#tournaments">Tournaments</a>
-  <a href="#guildwar">Guild War</a>
-  <a href="#rules">Rules</a>
-  <p style="margin-top:22px">© 2026 NEMESIS ARENA. All rights reserved.</p>
-  <p style="margin-top:8px">Independent community tournament platform. Not affiliated with Garena.</p>
-</footer>
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
 
-<div class="modal" id="authModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeAuth()">×</button>
+.hero-stats {
+  display:flex;
+  gap:35px;
+  margin-top:45px;
+}
 
-    <h2 id="authTitle">PLAYER LOGIN</h2>
-    <p id="authDescription">Login or create your NEMESIS ARENA account.</p>
+.stat strong {
+  display:block;
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+}
 
-    <div id="registerFields" class="hidden">
-      <input id="playerName" placeholder="Player Name" maxlength="40">
-      <input id="playerUID" placeholder="Free Fire UID" inputmode="numeric" maxlength="20">
-    </div>
+.stat small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
 
-    <input id="playerEmail" type="email" placeholder="Email Address" autocomplete="email">
-    <input id="playerPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+.section {
+  padding:75px 0;
+}
 
-    <button class="btn" id="authSubmit" onclick="submitAuth()">LOGIN</button>
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:27px;
+}
 
-    <div class="switch">
-      <span id="switchText">New player?</span>
-      <button id="switchButton" onclick="toggleAuthMode()">CREATE ACCOUNT</button>
-    </div>
+.section-tag {
+  color:var(--red2);
+  font-family:'Orbitron',sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
 
-    <div class="notice" id="authNotice" role="status"></div>
-  </div>
-</div>
+.section-title {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(22px,4vw,32px);
+  font-weight:900;
+}
 
-<script type="module">
+.section-desc {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:9px;
+  line-height:1.7;
+}
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+.tournament-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+.tournament-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+  transition:.25s;
+}
 
-import {
-  getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+.tournament-card:hover {
+  transform:translateY(-5px);
+  border-color:#7b1827;
+}
 
-/* FIREBASE CONFIG */
+.tournament-banner {
+  height:190px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#28070d,#101010 70%);
+}
 
-const firebaseConfig = {
-  apiKey: "AIzaSyA0VtCXJGIi8NjHr_RF3GUtz8dDzWkjcPc",
-  authDomain: "nemesis-esports-2026.firebaseapp.com",
-  projectId: "nemesis-esports-2026",
-  storageBucket: "nemesis-esports-2026.firebasestorage.app",
-  messagingSenderId: "356146827052",
-  appId: "1:356146827052:web:9d96e3c4b5fb802a3c6689",
-  measurementId: "G-3HG3JJXNGW"
-};
+.tournament-banner img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
 
-/* ADMIN UID - DISPLAY ONLY */
+.banner-label {
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:var(--red);
+  color:white;
+  padding:7px 11px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+  border-radius:3px;
+}
 
-const ADMIN_UID = "bfpS9FQiDRTAUZb86ESc0jQN0WW2";
+.tournament-info {
+  padding:19px;
+}
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+.tournament-info h3 {
+  font-family:'Orbitron',sans-serif;
+  font-size:17px;
+  margin-bottom:15px;
+}
 
-let authMode = "login";
-let selectedMode = "";
+.tournament-meta {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin-bottom:17px;
+}
 
-/* NAVIGATION */
+.meta-item small {
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-bottom:5px;
+}
 
-window.goTo = function(id){
-  document.getElementById(id).scrollIntoView({
-    behavior:"smooth"
-  });
+.meta-item strong {
+  font-size:13px;
+}
 
-  document.getElementById("navlinks").classList.remove("open");
-};
+.tournament-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+}
 
-window.toggleMenu = function(){
-  document.getElementById("navlinks").classList.toggle("open");
-};
+.prize strong {
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:19px;
+}
+
+.prize small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+
+.mode-tabs {
+  display:flex;
+  gap:8px;
+  margin-bottom:22px;
+}
+
+.mode-tab {
+  background:#171717;
+  border:1px solid #333;
+  color:#aaa;
+  padding:10px 17px;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.mode-tab.active {
+  background:var(--red);
+  color:white;
+  border-color:var(--red);
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.feature-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:7px;
+}
+
+.feature-icon {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#321018;
+  color:var(--red2);
+  border-radius:6px;
+  font-size:20px;
+  margin-bottom:17px;
+}
+
+.feature-card h3 {
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.cta {
+  background:linear-gradient(110deg,#380913,#15090c 65%,#111);
+  border:1px solid #61202b;
+  border-radius:9px;
+  padding:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.cta h2 {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(20px,4vw,30px);
+}
+
+.cta p {
+  color:#bbb;
+  font-size:12px;
+  margin-top:10px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  background:#050505;
+  padding:35px 0;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-inner p {
+  color:#777;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.footer-links {
+  display:flex;
+  gap:18px;
+  color:#aaa;
+  font-size:11px;
+}
+
+.status {
+  color:var(--green);
+  font-size:10px;
+  font-weight:800;
+}
+
+.hidden {
+  display:none !important;
+}
+
+@media(max-width:760px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    background:#101010;
+    padding:20px;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.show {
+    display:flex;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .nav-actions .btn-dark {
+    display:none;
+  }
+
+  .hero {
+    min-height:470px;
+  }
+
+  .hero-stats {
+    gap:22px;
+  }
+
+  .tournament-grid {
+    grid-template-columns:1fr;
+  }
+
+  .features {
+    grid-template-columns:1fr;
+  }
+
+  .section {
+    padding:55px 0;
+  }
+
+  .cta {
+    flex-direction:column;
+    align-items:flex-start;
+    padding:27px;
+  }
+}
+
+@media(max-width:380px) {
+  .brand {
+    font-size:15px;
+  }
+
+  .brand-mark {
+    width:34px;
+    height:34px;
+  }
+
+  .hero-stats {
+    gap:14px;
+  }
+
+  .stat strong {
+    font-size:18px;
+  }
+}
 
 /* LOGIN MODAL */
 
-window.openAuth = function(){
-  document.getElementById("authModal").style.display="flex";
-  setAuthMode("login");
-};
-
-window.closeAuth = function(){
-  document.getElementById("authModal").style.display="none";
-};
-
-window.joinMode = function(mode){
-  selectedMode = mode;
-  openAuth();
-
-  document.getElementById("authDescription").textContent =
-    "Selected tournament: "+mode+". Login or create your player account.";
-};
-
-window.requireLogin = function(){
-  if(!auth.currentUser){
-    openAuth();
-    return;
-  }
-
-  alert("You are logged in. Guild features will be enabled in a future update.");
-};
-
-/* LOGIN / REGISTER MODE */
-
-function setAuthMode(mode){
-  authMode = mode;
-
-  const registering = mode === "register";
-
-  document.getElementById("authTitle").textContent =
-    registering ? "CREATE PLAYER ACCOUNT" : "PLAYER LOGIN";
-
-  document.getElementById("authDescription").textContent =
-    registering
-    ? "Create your NEMESIS ARENA account."
-    : "Login to your NEMESIS ARENA account.";
-
-  document.getElementById("registerFields")
-    .classList.toggle("hidden",!registering);
-
-  document.getElementById("authSubmit").textContent =
-    registering ? "CREATE ACCOUNT" : "LOGIN";
-
-  document.getElementById("switchText").textContent =
-    registering ? "Already registered?" : "New player?";
-
-  document.getElementById("switchButton").textContent =
-    registering ? "LOGIN" : "CREATE ACCOUNT";
-
-  document.getElementById("authNotice").textContent = "";
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:rgba(0,0,0,.82);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
 
-window.toggleAuthMode = function(){
-  setAuthMode(authMode === "login" ? "register" : "login");
-};
-
-/* ERROR MESSAGES */
-
-function showError(error){
-
-  const messages = {
-    "auth/email-already-in-use":"This email already has an account. Please login.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Password must contain at least 6 characters.",
-    "auth/invalid-credential":"Email or password is incorrect.",
-    "auth/network-request-failed":"Network error. Check your internet connection.",
-    "permission-denied":"Firestore permission denied. Check your Security Rules."
-  };
-
-  return messages[error.code] || error.message || "Something went wrong. Please try again.";
+.modal-overlay.show {
+  display:flex;
 }
 
-/* LOGIN AND REGISTER */
+.modal {
+  width:100%;
+  max-width:420px;
+  background:#111;
+  border:1px solid #47202a;
+  border-radius:10px;
+  padding:27px;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
 
-window.submitAuth = async function(){
+.modal-close {
+  position:absolute;
+  right:15px;
+  top:12px;
+  background:none;
+  color:#aaa;
+  border:0;
+  font-size:25px;
+}
 
-  const email = document.getElementById("playerEmail").value.trim();
-  const password = document.getElementById("playerPassword").value;
+.modal h2 {
+  font-family:'Orbitron',sans-serif;
+  font-size:21px;
+  margin:10px 0;
+}
 
-  const notice = document.getElementById("authNotice");
-  const button = document.getElementById("authSubmit");
+.modal-desc {
+  color:#999;
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
 
-  if(!email || !password){
-    notice.textContent = "Enter your email and password.";
-    return;
-  }
+.form-group {
+  margin-bottom:15px;
+}
 
-  if(password.length < 6){
-    notice.textContent = "Password must be at least 6 characters.";
-    return;
-  }
+.form-group label {
+  display:block;
+  color:#bbb;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:8px;
+}
 
-  let name = "";
-  let uid = "";
+.form-group input {
+  width:100%;
+  background:#080808;
+  border:1px solid #333;
+  color:white;
+  padding:13px;
+  border-radius:5px;
+  outline:none;
+  font-size:13px;
+}
 
-  if(authMode === "register"){
+.form-group input:focus {
+  border-color:var(--red);
+}
 
-    name = document.getElementById("playerName").value.trim();
-    uid = document.getElementById("playerUID").value.trim();
+.full-btn {
+  width:100%;
+  margin-top:7px;
+}
 
-    if(!name || !uid){
-      notice.textContent = "Enter your Player Name and Free Fire UID.";
-      return;
-    }
+.form-switch {
+  text-align:center;
+  color:#999;
+  font-size:11px;
+  margin-top:19px;
+}
 
-    if(!/^[0-9]{5,20}$/.test(uid)){
-      notice.textContent = "Enter a valid numeric Free Fire UID.";
-      return;
-    }
-  }
+.form-switch button {
+  color:var(--red2);
+  background:none;
+  border:0;
+  font-weight:800;
+}
 
-  button.disabled = true;
-  button.textContent = "PLEASE WAIT...";
-  notice.textContent = "";
+.form-message {
+  font-size:11px;
+  line-height:1.6;
+  margin-top:13px;
+  color:var(--red2);
+  min-height:17px;
+}
 
-  try{
+.profile-box {
+  background:#171717;
+  border:1px solid #333;
+  border-radius:7px;
+  padding:15px;
+  margin:15px 0;
+}
 
-    if(authMode === "register"){
+.profile-box p {
+  color:#aaa;
+  font-size:11px;
+  margin:8px 0;
+}
 
-      const result = await createUserWithEmailAndPassword(
-        auth,email,password
-      );
+.profile-box strong {
+  color:white;
+}
 
-      try{
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto;}
+  *,*::before,*::after {transition:none !important;}
+}
+</style>
+</head>
+<body>
 
-        await setDoc(doc(db,"users",result.user.uid),{
-          playerName:name,
-          freeFireUID:uid,
-          email:email,
-          createdAt:serverTimestamp()
-        });
+<div class="topbar">
+  OFFICIAL ESPORTS PLATFORM <span> • NEMESIS ARENA</span>
+</div>
 
-      }catch(profileError){
+<header>
+  <div class="container nav">
 
-        notice.textContent =
-          "Account created, but profile could not be saved: " +
-          showError(profileError);
+    <a href="#" class="brand">
+      <div class="brand-mark">N</div>
+      <div>
+        NEMESIS
+        <small>ARENA</small>
+      </div>
+    </a>
 
-        return;
-      }
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#tournaments">TOURNAMENTS</a>
+      <a href="#features">FEATURES</a>
+      <a href="#about">ABOUT</a>
+    </nav>
 
-    }else{
+    <div class="nav-actions">
+      <button class="btn btn-dark" id="navDashboard">MY PROFILE</button>
+      <button class="btn btn-red" id="navLogin">LOGIN</button>
+      <button class="btn btn-dark hidden" id="navLogout">LOGOUT</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
 
-      await signInWithEmailAndPassword(auth,email,password);
+  </div>
+</header>
 
-    }
+<!-- HERO -->
 
-    closeAuth();
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
 
-  }catch(error){
+      <div class="eyebrow">WELCOME TO THE BATTLEFIELD</div>
 
-    notice.textContent = showError(error);
+      <h1>
+        PLAY HARD.<br>
+        <span>WIN BIG.</span>
+      </h1>
 
-  }finally{
+      <p>
+        Compete with the best players. Join exciting Free Fire
+        tournaments, prove your skills and become a champion
+        with NEMESIS ARENA.
+      </p>
 
-    button.disabled = false;
+      <div class="hero-buttons">
+        <button class="btn btn-red" id="heroJoin">
+          EXPLORE TOURNAMENTS →
+        </button>
 
-    button.textContent =
-      authMode === "register" ? "CREATE ACCOUNT" : "LOGIN";
+        <button class="btn btn-outline" id="heroRegister">
+          CREATE ACCOUNT
+        </button>
+      </div>
 
-  }
-};
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>24/7</strong>
+          <small>PLATFORM</small>
+        </div>
 
-/*
+        <div class="stat">
+          <strong>FREE</strong>
+          <small>REGISTRATION</small>
+        </div>
+
+        <div class="stat">
+          <strong>PRO</strong>
+          <small>COMPETITION</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOURNAMENTS -->
+
+<section class="section" id="tournaments">
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="section-tag">COMPETE & CONQUER</div>
+        <h2 class="section-title">TOURNAMENTS</h2>
+        <p class="section-desc">
+          Choose your battle mode and join the competition.
+        </p>
+      </div>
+
+      <span class="status">● LIVE PLATFORM</span>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="all">ALL</button>
+      <button class="mode-tab" data-mode="solo">SOLO</button>
+      <button class="mode-tab" data-mode="squad">SQUAD</button>
+    </div>
+
+    <div class="tournament-grid">
+
+      <!-- SOLO -->
+
+      <article class="tournament-card" data-category="solo">
+        <div class="tournament-banner">
+          <img
+            src="solo-banner.png"
+            alt="Solo tournament banner"
+            onerror="this.style.display='none'"
+          >
+          <span class="banner-label">SOLO BATTLE</span>
+        </div>
+
+        <div class="tournament-info">
+          <h3>SOLO CHALLENGE</h3>
+
+          <div class="tournament-meta">
+            <div class="meta-item">
+              <small>MODE</small>
+              <strong>Solo</strong>
+            </div>
+            <div class="meta-item">
+              <small>PLAYERS</small>
+              <strong>48 Players</strong>
+            </div>
+            <div class="meta-item">
+              <small>ENTRY FEE</small>
+              <strong>₹30</strong>
+            </div>
+            <div class="meta-item">
+              <small>STATUS</small>
+              <strong class="status">Registration Open</strong>
+            </div>
+          </div>
+
+          <div class="tournament-bottom">
+            <div class="prize">
+              <strong>₹1,500</strong>
+              <small>PRIZE POOL</small>
+            </div>
+            <button class="btn btn-red join-btn"
+              data-tournament="SOLO CHALLENGE">
+              JOIN NOW
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SQUAD -->
+
+      <article class="tournament-card" data-category="squad">
+        <div class="tournament-banner">
+          <img
+            src="squad-banner.png"
+            alt="Squad tournament banner"
+            onerror="this.style.display='none'"
+          >
+          <span class="banner-label">SQUAD BATTLE</span>
+        </div>
+
+        <div class="tournament-info">
+          <h3>SQUAD SHOWDOWN</h3>
+
+          <div class="tournament-meta">
+            <div class="meta-item">
+              <small>MODE</small>
+              <strong>Squad</strong>
+            </div>
+            <div class="meta-item">
+              <small>TEAMS</small>
+              <strong>12 Squads</strong>
+            </div>
+            <div class="meta-item">
+              <small>ENTRY FEE</small>
+              <strong>₹49</strong>
+            </div>
+            <div class="meta-item">
+              <small>STATUS</small>
+              <strong class="status">Registration Open</strong>
+            </div>
+          </div>
+
+          <div class="tournament-bottom">
+            <div class="prize">
+              <strong>₹1,700</strong>
+              <small>PRIZE POOL</small>
+            </div>
+            <button class="btn btn-red join-btn"
+              data-tournament="SQUAD SHOWDOWN">
+              JOIN NOW
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAMPIONSHIP -->
+
+      <article class="tournament-card" data-category="squad">
+        <div class="tournament-banner">
+          <img
+            src="championship-banner.png"
+            alt="Championship banner"
+            onerror="this.style.display='none'"
+          >
+          <span class="banner-label">CHAMPIONSHIP</span>
+        </div>
+
+        <div class="tournament-info">
+          <h3>ELITE CHAMPIONSHIP</h3>
+
+          <div class="tournament-meta">
+            <div class="meta-item">
+              <small>MODE</small>
+              <strong>Squad</strong>
+            </div>
+            <div class="meta-item">
+              <small>TEAMS</small>
+              <strong>16 Squads</strong>
+            </div>
+            <div class="meta-item">
+              <small>ENTRY FEE</small>
+              <strong>₹99</strong>
+            </div>
+            <div class="meta-item">
+              <small>STATUS</small>
+              <strong class="status">Coming Soon</strong>
+            </div>
+          </div>
+
+          <div class="tournament-bottom">
+            <div class="prize">
+              <strong>₹10,000</strong>
+              <small>PRIZE POOL</small>
+            </div>
+            <button class="btn btn-outline join-btn"
+              data-tournament="ELITE CHAMPIONSHIP">
+              JOIN NOW
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GUILD WAR -->
+
+      <article class="tournament-card" data-category="squad">
+        <div class="tournament-banner"
+          style="display:grid;place-items:center;text-align:center;">
+          <div>
+            <div class="eyebrow">NEMESIS ARENA</div>
+            <div style="font-family:Orbitron;font-size:32px;font-weight:900;">
+              GUILD WAR
+            </div>
+            <div style="color:#aaa;font-size:10px;letter-spacing:3px;margin-top:8px;">
+              FIGHT FOR GLORY
+            </div>
+          </div>
+          <span class="banner-label">GUILD BATTLE</span>
+        </div>
+
+        <div class="tournament-info">
+          <h3>GUILD WAR</h3>
+
+          <div class="tournament-meta">
+            <div class="meta-item">
+              <small>MODE</small>
+              <strong>Guild vs Guild</strong>
+            </div>
+            <div class="meta-item">
+              <small>FORMAT</small>
+              <strong>Squad</strong>
+            </div>
+            <div class="meta-item">
+              <small>ENTRY FEE</small>
+              <strong>Admin Set</strong>
+            </div>
+            <div class="meta-item">
+              <small>STATUS</small>
+              <strong class="status">Coming Soon</strong>
+            </div>
+          </div>
+
+          <div class="tournament-bottom">
+            <div class="prize">
+              <strong>Admin Set</strong>
+              <small>PRIZE POOL</small>
+            </div>
+            <button class="btn btn-outline join-btn"
+              data-tournament="GUILD WAR">
+              JOIN NOW
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features"
+  style="background:#0d0d0d;border-top:1px solid #222;border-bottom:1px solid #222;">
+
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <div class="section-tag">WHY NEMESIS ARENA</div>
+        <h2 class="section-title">BUILT FOR CHAMPIONS</h2>
+        <p class="section-desc">
+          Everything you need for competitive gaming.
+        </p>
+      </div>
+    </div>
+
+    <div class="features">
+
+      <div class="feature-card">
+        <div class="feature-icon">⚔</div>
+        <h3>COMPETITIVE BATTLES</h3>
+        <p>
+          Participate in Solo, Squad and special tournaments
+          with other competitive players.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>PRIZE POOLS</h3>
+        <p>
+          Compete for tournament rewards and prove
+          your gaming skills.
+        </p>
+      </div>
+
+      <div class="feature-card">
+   
